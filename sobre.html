@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre - K Database</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="./assets/empresak.png" />
+
+    <link rel="stylesheet" href="./css/main.css" />
+
+    <link rel="stylesheet" href="./css/pagina-info.css" />
+  </head>
+  <body>
+    <div class="sobre-container">
+      <header class="sobre-header">
+        <img
+          src="./assets/empresak_icon.png"
+          alt="Logo da Empresa"
+          class="logo-img-sobre"
+        />
+        <h1>Sobre o K Database</h1>
+      </header>
+
+      <main>
+        <p>
+          O <strong>K Database</strong> é um sistema de catálogo de softwares
+          desenvolvido para centralizar informações sobre as licenças,
+          descrições e validades dos sistemas utilizados pela Empresa K.
+        </p>
+        <p>
+          Este projeto permite busca rápida, filtragem e ordenação, além de
+          alertas visuais para licenças próximas do vencimento ou já expiradas.
+        </p>
+
+        <p><strong>Versão:</strong> 1.0</p>
+        <p><strong>Desenvolvido por:</strong> Guilherme Ferreira</p>
+
+        <a href="index.html" class="btn-voltar">← Voltar ao catálogo</a>
+      </main>
+    </div>
+
+    <script>
+      (function initTheme() {
+        const saved = localStorage.getItem("theme") || "dark";
+        if (saved === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+      })();
+    </script>
+  </body>
+</html>

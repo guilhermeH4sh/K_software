@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K Database</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/footer.css" />
+    <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/filter.css" />
+    <link rel="icon" href="./assets/empresak.png" />
+  </head>
+  <body id="topo">
+    <header>
+      <!-- Botão hambúrguer à esquerda da logo -->
+      <button
+        id="sidebar-toggle"
+        class="hamburger"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="app-sidebar"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <a href="#topo">
+        <div class="logo-area">
+          <img
+            src="./assets/empresak_icon.png"
+            alt="Logo da Empresa"
+            class="logo-img"
+          />
+        </div>
+      </a>
+
+      <div class="search-container">
+        <input type="text" id="campoPesquisa" placeholder="Digite aqui..." />
+        <button id="botao-busca">Buscar</button>
+      </div>
+
+      <div class="filtros">
+        <div class="filtro-div" data-filter="limpar">Limpar buscas</div>
+
+        <div class="filtro-dropdown">
+          <button id="btn-opcoes-filtro" class="filtro-div">
+            Opções de Filtro ▼
+          </button>
+          <div class="dropdown-content" id="dropdown-filtro-opcoes">
+            <a href="#" class="filtro-option" data-filter="az">A–Z</a>
+            <a href="#" class="filtro-option" data-filter="za">Z–A</a>
+            <a href="#" class="filtro-option" data-filter="recente"
+              >Mais recentes</a
+            >
+            <a href="#" class="filtro-option" data-filter="antiga"
+              >Mais antigas</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav id="app-sidebar" class="sidebar" aria-hidden="true">
+      <div class="sidebar-inner">
+        <div class="sidebar-header">
+          <h3>K Database</h3>
+          <button
+            id="sidebar-close"
+            class="sidebar-close"
+            aria-label="Fechar menu"
+          >
+            ✕
+          </button>
+        </div>
+
+        <ul class="sidebar-list" role="menu">
+          <li>
+            <a href="#all-softwares" data-nav="all-softwares"
+              >📦 Todos os Softwares</a
+            >
+          </li>
+          <li>
+            <a href="#licenses-soon" data-nav="licenses-soon"
+              >⏳ Licenças a Vencer</a
+            >
+          </li>
+          <li>
+            <a href="#licenses-expired" data-nav="licenses-expired"
+              >⚠ Licenças Vencidas</a
+            >
+          </li>
+          <li>
+            <a href="#new-softwares" data-nav="new-softwares"
+              >🆕 Novos Softwares</a
+            >
+          </li>
+          <li><a href="em-breve.html">📂 Categorias</a></li>
+          <li class="sidebar-separator"></li>
+          <li>
+            <a href="em-breve.html">🏢 Contato das Empresas</a>
+          </li>
+          <li><a href="em-breve.html">🤝 Fornecedores</a></li>
+          <li class="sidebar-separator"></li>
+          <li><a href="sobre.html">ℹ Sobre o Sistema</a></li>
+          <li>
+            <a href="creditos.html">👨‍💻 Créditos / Desenvolvedor</a>
+          </li>
+          <li class="sidebar-separator"></li>
+          <li>
+            <button id="sidebar-theme-toggle" class="sidebar-theme-toggle">
+              🌗 Modo Claro / Escuro
+            </button>
+          </li>
+        </ul>
+
+        <div class="sidebar-footer">
+          <small>© Guilherme Ferreira</small>
+        </div>
+      </div>
+    </nav>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <main>
+      <section class="card-container"></section>
+    </main>
+
+    <footer class="footer">
+      <ul class="footer-links">
+        <li>
+          <a href="https://github.com/guilhermeH4sh" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/guilhermeff45" target="_blank"
+            >LinkedIn</a
+          >
+        </li>
+      </ul>
+      <span class="copy"
+        >© Guilherme Ferreira, 2025 - Todos os direitos reservados.</span
+      >
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

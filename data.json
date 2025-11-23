@@ -1,0 +1,387 @@
+[
+  {
+    "nome": "Cloud ERP",
+    "descricao": "Sistema de gestão empresarial em nuvem que integra finanças, estoque e operações.",
+    "validade_licenca": "2026-01-15",
+    "link": "https://www.oracle.com/br/erp/",
+    "tags": ["Cloud ", "Financeiro ", "Operações ", "Estoque ", "ERP "]
+  },
+  {
+    "nome": "CRM Pro",
+    "descricao": "Plataforma completa de gerenciamento de leads, funil de vendas e oportunidades.",
+    "validade_licenca": "2025-12-30",
+    "link": "https://www.salesforce.com/br/crm/",
+    "tags": ["Vendas ", "Relacionamento ", "Marketing ", "SaaS "]
+  },
+  {
+    "nome": "HelpDesk",
+    "descricao": "Sistema de abertura e acompanhamento de tickets para suporte técnico.",
+    "validade_licenca": "2026-03-22",
+    "link": "https://freshdesk.com/",
+    "tags": ["Suporte ", "Atendimento ", "Interno ", "SLA "]
+  },
+  {
+    "nome": "Analytics Suite",
+    "descricao": "Ferramenta de BI com dashboards, relatórios e análises avançadas.",
+    "validade_licenca": "2025-11-10",
+    "link": "https://lookerstudio.google.com/",
+    "tags": ["BI ", "Dados ", "Relatórios ", "Estratégico "]
+  },
+  {
+    "nome": "DevOps Pipeline",
+    "descricao": "Plataforma de CI/CD para automação de builds, testes e deploys.",
+    "validade_licenca": "2026-06-05",
+    "link": "https://azure.microsoft.com/pt-br/products/devops",
+    "tags": ["Infraestrutura ", "CI/CD ", "Automação ", "DevOps "]
+  },
+  {
+    "nome": "AuthShield",
+    "descricao": "Sistema de autenticação, SSO, MFA e controle de acesso.",
+    "validade_licenca": "2025-09-18",
+    "link": "https://auth0.com/",
+    "tags": ["Segurança ", "Identidade ", "SSO ", "Acesso "]
+  },
+  {
+    "nome": "Payment Gateway",
+    "descricao": "Gateway próprio para processamento de pagamentos online.",
+    "validade_licenca": "2026-02-01",
+    "link": "https://www.stripe.com/br",
+    "tags": ["Financeiro ", "Pagamentos ", "Transação ", "API "]
+  },
+  {
+    "nome": "E-Commerce Engine",
+    "descricao": "Motor completo para criação e gestão de lojas virtuais.",
+    "validade_licenca": "2025-12-01",
+    "link": "https://www.shopify.com/br",
+    "tags": ["Vendas ", "Comércio ", "Plataforma ", "Web "]
+  },
+  {
+    "nome": "Chatbot AI",
+    "descricao": "Chatbot inteligente para atendimento, vendas e automação.",
+    "validade_licenca": "2026-07-12",
+    "link": "https://www.intercom.com/chatbot",
+    "tags": ["AI ", "Atendimento ", "Suporte ", "Chat "]
+  },
+  {
+    "nome": "Billing Manager",
+    "descricao": "Sistema de faturamento, cobranças recorrentes e gestão de assinaturas.",
+    "validade_licenca": "2025-10-09",
+    "link": "https://www.zoho.com/subscriptions/",
+    "tags": ["Financeiro ", "Faturamento ", "Assinaturas ", "Recorrente "]
+  },
+  {
+    "nome": "Docs Manager",
+    "descricao": "Gerenciador de documentos com versionamento e permissões avançadas.",
+    "validade_licenca": "2026-04-27",
+    "link": "https://www.dropbox.com/business",
+    "tags": ["Documentos ", "Interno ", "Colaboração ", "Versionamento "]
+  },
+  {
+    "nome": "API Hub",
+    "descricao": "Central de integração e documentação de APIs.",
+    "validade_licenca": "2026-01-08",
+    "link": "https://www.postman.com/",
+    "tags": ["Integração ", "API ", "Desenvolvimento ", "Gateway "]
+  },
+  {
+    "nome": "IoT Control Center",
+    "descricao": "Plataforma para monitoramento e controle de dispositivos IoT.",
+    "validade_licenca": "2025-08-20",
+    "link": "https://aws.amazon.com/iot/",
+    "tags": ["IoT ", "Monitoramento ", "Cloud ", "Infraestrutura "]
+  },
+  {
+    "nome": "HR Core",
+    "descricao": "Sistema de gestão de RH, ponto, folha e desempenho.",
+    "validade_licenca": "2026-05-30",
+    "link": "https://www.workday.com/en-us/products/human-capital-management.html",
+    "tags": ["RH ", "Recursos Humanos ", "Folha ", "Interno "]
+  },
+  {
+    "nome": "Scheduling Engine",
+    "descricao": "Motor de agendamento de tarefas e automações recorrentes.",
+    "validade_licenca": "2025-09-05",
+    "link": "https://zapier.com/",
+    "tags": ["Automação ", "Agendamento ", "Integração ", "Workflow "]
+  },
+  {
+    "nome": "Notification Service",
+    "descricao": "Sistema de envio de notificações via e-mail, SMS e push.",
+    "validade_licenca": "2026-03-11",
+    "link": "https://www.twilio.com/",
+    "tags": ["Comunicação ", "Mensageria ", "E-mail ", "Serviço "]
+  },
+  {
+    "nome": "Inventory Control",
+    "descricao": "Plataforma de controle de estoque e movimentação de produtos.",
+    "validade_licenca": "2025-11-25",
+    "link": "https://www.tradegecko.com/",
+    "tags": ["Estoque ", "Logística ", "Operações ", "Controle "]
+  },
+  {
+    "nome": "Logistics Tracker",
+    "descricao": "Sistema de rastreamento de entregas, frota e rotas.",
+    "validade_licenca": "2026-06-18",
+    "link": "https://www.fleetcomplete.com/",
+    "tags": ["Logística ", "Rastreamento ", "Frota ", "GPS "]
+  },
+  {
+    "nome": "CyberMonitor",
+    "descricao": "Plataforma de monitoramento de segurança e detecção de vulnerabilidades.",
+    "validade_licenca": "2025-10-14",
+    "link": "https://www.crowdstrike.com/",
+    "tags": ["Segurança ", "Monitoramento ", "Vulnerabilidade ", "Compliance "]
+  },
+  {
+    "nome": "Education LMS",
+    "descricao": "Sistema de gestão de cursos, trilhas e treinamentos corporativos.",
+    "validade_licenca": "2026-02-28",
+    "link": "https://moodle.com/",
+    "tags": ["RH ", "Treinamento ", "Educação ", "LMS "]
+  },
+  {
+    "nome": "Plataforma de Vendas 360",
+    "descricao": "Sistema unificado para gestão completa do ciclo de vendas.",
+    "validade_licenca": "2026-03-15",
+    "link": "https://www.hubspot.com/sales",
+    "tags": ["Vendas ", "CRM ", "Interno ", "Web "]
+  },
+  {
+    "nome": "Tesouraria Digital",
+    "descricao": "Gerencia fluxo de caixa, pagamentos e conciliação bancária.",
+    "validade_licenca": "2025-09-30",
+    "link": "https://www.sap.com/products/financial-management.html",
+    "tags": ["Financeiro ", "ERP ", "Missão Crítica "]
+  },
+  {
+    "nome": "Portal do Fornecedor",
+    "descricao": "Cadastro, notas fiscais e contratos com fornecedores.",
+    "validade_licenca": "2027-01-20",
+    "link": "https://www.ariba.com/",
+    "tags": ["Supply Chain ", "Externo ", "Compras ", "Portal "]
+  },
+  {
+    "nome": "Mapeamento de Clientes (MCX)",
+    "descricao": "Inteligência geográfica da base de clientes.",
+    "validade_licenca": "2025-12-01",
+    "link": "https://www.esri.com/en-us/arcgis/products/arcgis-online/overview",
+    "tags": ["BI ", "Marketing ", "Localização "]
+  },
+  {
+    "nome": "Sistema Integrado de Compras (SIC)",
+    "descricao": "Requisição, cotação e aprovação de compras.",
+    "validade_licenca": "2026-06-10",
+    "link": "https://www.oracle.com/procurement/",
+    "tags": ["Compras ", "Suprimentos ", "ERP Módulo "]
+  },
+  {
+    "nome": "API Gateway Corporativo",
+    "descricao": "Entrada única para APIs e microserviços.",
+    "validade_licenca": "2025-10-05",
+    "link": "https://konghq.com/",
+    "tags": ["Integração ", "Segurança ", "Infraestrutura "]
+  },
+  {
+    "nome": "Plataforma de Engajamento",
+    "descricao": "Engajamento multicanal e nutrição de leads.",
+    "validade_licenca": "2026-08-22",
+    "link": "https://www.braze.com/",
+    "tags": ["Marketing ", "Automação ", "Externo "]
+  },
+  {
+    "nome": "Gestão de Talentos (GTS)",
+    "descricao": "Recrutamento, seleção e desenvolvimento.",
+    "validade_licenca": "2027-04-18",
+    "link": "https://www.workday.com/en-us/products/talent-management.html",
+    "tags": ["Recursos Humanos ", "Interno ", "SaaS "]
+  },
+  {
+    "nome": "Sistema de Pedidos Digitais",
+    "descricao": "Pedidos B2B para parceiros.",
+    "validade_licenca": "2026-02-28",
+    "link": "https://www.sap.com/products/business-network.html",
+    "tags": ["Vendas ", "B2B ", "Portal "]
+  },
+  {
+    "nome": "Gerenciador de Identidades (IDM)",
+    "descricao": "Controle e auditoria de acessos internos.",
+    "validade_licenca": "2025-11-20",
+    "link": "https://www.okta.com/",
+    "tags": ["Segurança ", "Acesso ", "IT Governance "]
+  },
+  {
+    "nome": "Central de Relatórios Gerenciais",
+    "descricao": "Dashboards executivos e relatórios.",
+    "validade_licenca": "2027-07-07",
+    "link": "https://www.tableau.com/",
+    "tags": ["Inteligência de Negócio ", "Decisão ", "Data Warehouse "]
+  },
+  {
+    "nome": "Módulo Fiscal e Tributário",
+    "descricao": "Cálculo de impostos e conformidade legal.",
+    "validade_licenca": "2025-08-14",
+    "link": "https://www.thomsonreuters.com/en/tax-accounting.html",
+    "tags": ["Financeiro ", "Legal ", "Compliance ", "ERP "]
+  },
+  {
+    "nome": "Portal do Colaborador",
+    "descricao": "Self-service para funcionários.",
+    "validade_licenca": "2026-10-10",
+    "link": "https://www.adp.com/",
+    "tags": ["Recursos Humanos ", "Interno ", "Self-Service "]
+  },
+  {
+    "nome": "Sistema de Atendimento ao Cliente (SAC)",
+    "descricao": "Registro e acompanhamento de solicitações.",
+    "validade_licenca": "2025-07-25",
+    "link": "https://www.zendesk.com/",
+    "tags": ["Suporte ", "Externo ", "Serviço "]
+  },
+  {
+    "nome": "Gestão de Armazém (WMS)",
+    "descricao": "Movimentação e armazenagem de produtos.",
+    "validade_licenca": "2026-04-01",
+    "link": "https://www.manh.com/products/warehouse-management",
+    "tags": ["Logística ", "Operações ", "Supply Chain "]
+  },
+  {
+    "nome": "Barramento de Serviços (ESB)",
+    "descricao": "Integração e orquestração de sistemas.",
+    "validade_licenca": "2025-06-30",
+    "link": "https://www.mulesoft.com/platform/enterprise-integration",
+    "tags": ["Integração ", "Middleware ", "IT "]
+  },
+  {
+    "nome": "Gerenciador de Despesas Corporativas",
+    "descricao": "Registro e reembolso de despesas.",
+    "validade_licenca": "2027-03-05",
+    "link": "https://www.concur.com/",
+    "tags": ["Financeiro ", "Mobilidade ", "Interno "]
+  },
+  {
+    "nome": "Avaliação de Desempenho Contínua",
+    "descricao": "Feedbacks e performance.",
+    "validade_licenca": "2026-11-15",
+    "link": "https://www.workday.com/en-us/products/talent-management.html",
+    "tags": ["Recursos Humanos ", "Estratégico ", "Interno "]
+  },
+  {
+    "nome": "Sistema de Benefícios Flexíveis",
+    "descricao": "Gestão de benefícios personalizados.",
+    "validade_licenca": "2025-09-19",
+    "link": "https://www.flexbene.com/",
+    "tags": ["Recursos Humanos ", "Portal ", "Self-Service "]
+  },
+  {
+    "nome": "Controle de Ativos Fixos",
+    "descricao": "Registra e monitora bens patrimoniais.",
+    "validade_licenca": "2026-01-25",
+    "link": "https://www.sage.com/en-us/products/fixed-assets/",
+    "tags": ["Contabilidade ", "Patrimônio ", "Financeiro "]
+  },
+  {
+    "nome": "Roteirizador Inteligente",
+    "descricao": "Otimização de rotas de entregas.",
+    "validade_licenca": "2027-05-12",
+    "link": "https://www.routific.com/",
+    "tags": ["Logística ", "Otimização ", "Operações ", "SaaS "]
+  },
+  {
+    "nome": "Arquivamento Eletrônico Legal (AEL)",
+    "descricao": "Armazenamento seguro de documentos legais.",
+    "validade_licenca": "2025-10-31",
+    "link": "https://www.docusign.com/",
+    "tags": ["Legal ", "Documentação ", "Compliance "]
+  },
+  {
+    "nome": "Sistema de Compliance e Auditoria",
+    "descricao": "Monitora políticas internas e regulações.",
+    "validade_licenca": "2026-09-01",
+    "link": "https://www.navex.com/",
+    "tags": ["Governança ", "Legal ", "Risco ", "Segurança "]
+  },
+  {
+    "nome": "Gestor de Campanhas Digitais",
+    "descricao": "Planejamento e execução de campanhas.",
+    "validade_licenca": "2025-05-17",
+    "link": "https://www.salesforce.com/products/marketing-cloud/",
+    "tags": ["Marketing ", "Externo ", "Analytics "]
+  },
+  {
+    "nome": "Repositório de Código Central",
+    "descricao": "Armazena e versiona código de sistemas.",
+    "validade_licenca": "2026-07-28",
+    "link": "https://github.com/",
+    "tags": ["IT ", "Desenvolvimento ", "Interno "]
+  },
+  {
+    "nome": "Contabilidade Mestre",
+    "descricao": "Fechamento contábil e relatórios financeiros.",
+    "validade_licenca": "2025-11-10",
+    "link": "https://www.sap.com/products/financial-management.html",
+    "tags": ["Financeiro ", "ERP ", "Core Business "]
+  },
+  {
+    "nome": "Sistema de Gestão de Frota",
+    "descricao": "Manutenção e controle de veículos da empresa.",
+    "validade_licenca": "2027-02-14",
+    "link": "https://www.samsara.com/",
+    "tags": ["Operações ", "Logística ", "Interno "]
+  },
+  {
+    "nome": "Plataforma de Monitoramento de Infra",
+    "descricao": "Monitoramento de servidores e aplicações.",
+    "validade_licenca": "2026-05-20",
+    "link": "https://newrelic.com/",
+    "tags": ["IT ", "Infraestrutura ", "Monitoramento "]
+  },
+  {
+    "nome": "Governança de Dados (Data Governance)",
+    "descricao": "Políticas de integridade e uso ético dos dados corporativos.",
+    "validade_licenca": "2025-08-01",
+    "link": "https://www.collibra.com/",
+    "tags": ["Dados ", "Estratégico ", "Compliance "]
+  },
+  {
+    "nome": "Sistema de Controle de Qualidade (CQS)",
+    "descricao": "Gerencia inspeções e não conformidades.",
+    "validade_licenca": "2026-03-29",
+    "link": "https://www.qualtrax.com/",
+    "tags": ["Operações ", "Qualidade ", "Manufatura "]
+  },
+  {
+    "nome": "Portal de Treinamento Interno",
+    "descricao": "Plataforma de e-learning corporativo.",
+    "validade_licenca": "2027-01-05",
+    "link": "https://www.docebo.com/",
+    "tags": ["Recursos Humanos ", "E-learning ", "Interno "]
+  },
+  {
+    "nome": "Sistema de Gestão de Riscos (GRM)",
+    "descricao": "Avalia e mitiga riscos corporativos.",
+    "validade_licenca": "2025-12-24",
+    "link": "https://www.metricstream.com/",
+    "tags": ["Governança ", "Estratégico ", "Legal "]
+  },
+  {
+    "nome": "Módulo de Orçamento e Previsão (Budget)",
+    "descricao": "Planejamento anual e projeções financeiras.",
+    "validade_licenca": "2026-09-17",
+    "link": "https://www.anaplan.com/",
+    "tags": ["Financeiro ", "Planejamento ", "BI "]
+  },
+  {
+    "nome": "Plataforma de Ouvidoria",
+    "descricao": "Canal seguro para denúncias e manifestações confidenciais.",
+    "validade_licenca": "2027-06-01",
+    "link": "https://www.ethicspoint.com/",
+    "tags": ["Compliance ", "Legal ", "Externo ", "Governança "]
+  },
+  {
+    "nome": "Sistema de Gerenciamento de Contratos (SGC)",
+    "descricao": "Criação, aprovação e monitoramento de contratos.",
+    "validade_licenca": "2025-07-01",
+    "link": "https://www.ironcladapp.com/",
+    "tags": ["Legal ", "Documentação ", "Suprimentos ", "Interno "]
+  }
+]

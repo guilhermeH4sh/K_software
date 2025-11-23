@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Em Breve - K Database</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="./assets/empresak.png" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/pagina-info.css" />
+  </head>
+  <body>
+    <div class="sobre-container">
+      <header class="sobre-header">
+        <h1>⚙ Em Desenvolvimento</h1>
+      </header>
+
+      <main>
+        <p>
+          Esta funcionalidade ainda está sendo construída pela nossa equipe.
+        </p>
+        <p>Volte em breve para conferir as novidades!</p>
+
+        <a href="index.html" class="btn-voltar">← Voltar ao catálogo</a>
+      </main>
+    </div>
+
+    <script>
+      (function initTheme() {
+        const saved = localStorage.getItem("theme") || "dark";
+        if (saved === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+      })();
+    </script>
+  </body>
+</html>

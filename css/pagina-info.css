@@ -1,0 +1,75 @@
+body {
+  background: var(--bg-color);
+  color: var(--secondary-color);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.sobre-container {
+  background: var(--card-bg);
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 100%;
+  border: 1px solid var(--primary-color);
+}
+
+.sobre-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--toggle-bg);
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.logo-img-sobre {
+  height: 60px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+[data-theme="light"] .logo-img-sobre {
+  filter: brightness(0.2);
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+main p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--tertiary-color);
+  margin-bottom: 1rem;
+}
+
+main p strong {
+  color: var(--secondary-color);
+  font-weight: 600;
+}
+
+.btn-voltar {
+  display: inline-block;
+  background: var(--primary-color);
+  color: var(--bg-color);
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-voltar:hover {
+  transform: scale(1.05);
+  background: #79a6ff;
+}
