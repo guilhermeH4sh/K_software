@@ -1,13 +1,16 @@
 const cardContainer = document.querySelector(".card-container");
 const campoPesquisa = document.getElementById("campoPesquisa");
 const botaoBusca = document.getElementById("botao-busca");
-const filtrosBar = document.querySelector(".filtros");
 
 let dados = [];
 let dadosCache = [];
 let resultadosAtuais = [];
 
+let filtroSidebar = "all-softwares";
+let ordenacaoAtiva = null;
+
 const sidebarThemeToggle = document.getElementById("sidebar-theme-toggle");
+const themeToggle = document.getElementById("theme-toggle");
 
 function setTheme(theme) {
   if (theme === "light") {
@@ -19,42 +22,53 @@ function setTheme(theme) {
 }
 
 (function initTheme() {
-  const saved = localStorage.getItem("theme") || "light";
+  const saved = localStorage.getItem("theme") || "dark";
   setTheme(saved);
 })();
 
-sidebarThemeToggle?.addEventListener("click", () => {
+function toggleThemeAction() {
   const isLight =
     document.documentElement.getAttribute("data-theme") === "light";
   setTheme(isLight ? "dark" : "light");
-});
+}
+
+sidebarThemeToggle?.addEventListener("click", toggleThemeAction);
+themeToggle?.addEventListener("click", toggleThemeAction);
 
 async function iniciarBusca() {
   try {
     const resp = await fetch("data.json");
     const json = await resp.json();
 
-    dados = json.map((item) => ({
-      ...item,
-      __valDate: new Date(item.validade_licenca),
-      __lower: (
-        item.nome +
-        " " +
-        item.descricao +
-        " " +
-        item.validade_licenca +
-        " " +
-        item.link
-      ).toLowerCase(),
-    }));
+    dados = json.map((item) => {
+      const cleanedTags = (item.tags || []).map((t) => t.trim());
+      return {
+        ...item,
+        tags: cleanedTags,
+        __valDate: new Date(item.validade_licenca),
+        __lower: (
+          item.nome +
+          " " +
+          item.descricao +
+          " " +
+          item.validade_licenca +
+          " " +
+          item.link +
+          " " +
+          cleanedTags.join(" ")
+        ).toLowerCase(),
+      };
+    });
 
     dadosCache = [...dados];
     resultadosAtuais = [...dadosCache];
 
-    renderizarCards(resultadosAtuais);
+    aplicarFiltrosEBuca();
   } catch (e) {
     console.error("Erro ao carregar JSON:", e);
-    cardContainer.innerHTML = "<p>Erro ao carregar dados.</p>";
+    if (cardContainer) {
+      cardContainer.innerHTML = "<p>Erro ao carregar dados.</p>";
+    }
   }
 }
 
@@ -64,6 +78,7 @@ const btnOpcoesFiltro = document.getElementById("btn-opcoes-filtro");
 const dropdownOpcoes = document.getElementById("dropdown-filtro-opcoes");
 
 function toggleDropdown() {
+  if (!dropdownOpcoes) return;
   dropdownOpcoes.classList.toggle("show");
   const isExpanded =
     btnOpcoesFiltro.getAttribute("aria-expanded") === "true" || false;
@@ -71,15 +86,15 @@ function toggleDropdown() {
 }
 
 window.onclick = function (event) {
-  if (!event.target.matches("#btn-opcoes-filtro")) {
-    if (dropdownOpcoes.classList.contains("show")) {
+  if (btnOpcoesFiltro && !event.target.closest("#btn-opcoes-filtro")) {
+    if (dropdownOpcoes && dropdownOpcoes.classList.contains("show")) {
       dropdownOpcoes.classList.remove("show");
       btnOpcoesFiltro.setAttribute("aria-expanded", "false");
     }
   }
 };
 
-btnOpcoesFiltro.addEventListener("click", toggleDropdown);
+btnOpcoesFiltro?.addEventListener("click", toggleDropdown);
 
 document.querySelectorAll(".filtro-div, .filtro-option").forEach((el) => {
   el.addEventListener("click", (event) => {
@@ -91,47 +106,32 @@ document.querySelectorAll(".filtro-div, .filtro-option").forEach((el) => {
 
     if (el.classList.contains("filtro-option")) {
       event.preventDefault();
-      dropdownOpcoes.classList.remove("show");
-      btnOpcoesFiltro.setAttribute("aria-expanded", "false");
+      if (dropdownOpcoes) {
+        dropdownOpcoes.classList.remove("show");
+      }
+      if (btnOpcoesFiltro) {
+        btnOpcoesFiltro.setAttribute("aria-expanded", "false");
+      }
     }
-
-    const termoBusca = campoPesquisa.value;
-    resultadosAtuais = termoBusca
-      ? dadosCache.filter((d) => d.__lower.includes(termoBusca.toLowerCase()))
-      : [...dadosCache];
 
     if (filtro === "limpar") {
       campoPesquisa.value = "";
-      resultadosAtuais = [...dadosCache];
-    } else if (filtro === "az") {
-      resultadosAtuais.sort((a, b) => a.nome.localeCompare(b.nome));
-    } else if (filtro === "za") {
-      resultadosAtuais.sort((a, b) => b.nome.localeCompare(a.nome));
-    } else if (filtro === "recente") {
-      resultadosAtuais.sort((a, b) => b.__valDate - a.__valDate);
-    } else if (filtro === "antiga") {
-      resultadosAtuais.sort((a, b) => a.__valDate - b.__valDate);
+      filtroSidebar = "all-softwares";
+      ordenacaoAtiva = null;
+    } else if (["az", "za", "recente", "antiga"].includes(filtro)) {
+      ordenacaoAtiva = filtro;
     }
 
-    renderizarCards(resultadosAtuais);
+    aplicarFiltrosEBuca();
   });
 });
 
-function filtrarDadosTermo(termo) {
-  const t = termo.trim().toLowerCase();
-
-  if (!t) {
-    resultadosAtuais = [...dadosCache];
-    renderizarCards(resultadosAtuais);
-    return;
-  }
-
-  resultadosAtuais = dadosCache.filter((d) => d.__lower.includes(t));
-  renderizarCards(resultadosAtuais);
-}
+campoPesquisa?.addEventListener("input", () => {
+  aplicarFiltrosEBuca();
+});
 
 botaoBusca?.addEventListener("click", () => {
-  filtrarDadosTermo(campoPesquisa.value);
+  aplicarFiltrosEBuca();
 });
 
 function obterStatus(valDate) {
@@ -139,9 +139,18 @@ function obterStatus(valDate) {
   const diff = valDate - hoje;
   const meses = diff / (1000 * 60 * 60 * 24 * 30);
 
-  if (valDate < hoje) return { classe: "validade-vermelha", simbolo: "❗" };
-  if (meses < 6) return { classe: "validade-laranja", simbolo: "⚠" };
-  return { classe: "validade-verde", simbolo: "✔" };
+  if (valDate < hoje) {
+    return { classe: "validade-vermelha", simbolo: "❗", statusTexto: "Expirada" };
+  }
+  if (meses < 6) {
+    const diasRestantes = Math.ceil(diff / (1000 * 60 * 60 * 24));
+    return {
+      classe: "validade-laranja",
+      simbolo: "⚠",
+      statusTexto: diasRestantes > 1 ? `Vence em ${diasRestantes} dias` : "Vence amanhã",
+    };
+  }
+  return { classe: "validade-verde", simbolo: "✔", statusTexto: "Ativa" };
 }
 
 function escapeHtml(str = "") {
@@ -159,10 +168,11 @@ function escapeHtml(str = "") {
 }
 
 function renderizarCards(lista) {
+  if (!cardContainer) return;
   cardContainer.innerHTML = "";
 
   if (!lista.length) {
-    cardContainer.innerHTML = "<p>Nenhum resultado encontrado.</p>";
+    cardContainer.innerHTML = "<p class='no-results'>Nenhum resultado encontrado.</p>";
     return;
   }
 
@@ -174,17 +184,30 @@ function renderizarCards(lista) {
     const article = document.createElement("article");
     article.className = "card";
 
+    const tagsHtml =
+      item.tags && item.tags.length
+        ? `<div class="card-tags-container">
+            ${item.tags
+              .map((t) => `<span class="card-tag">${escapeHtml(t)}</span>`)
+              .join("")}
+           </div>`
+        : "";
+
     article.innerHTML = `
-      <h2>${escapeHtml(item.nome)}</h2>
-      <p class="${st.classe}">${st.simbolo} Validade da licença: ${escapeHtml(
-      item.validade_licenca
-    )}</p>
-      <p>${escapeHtml(item.descricao)}</p>
-      <a href="${escapeHtml(
-        item.link
-      )}" target="_blank" rel="noopener noreferrer">
-        Página do produto ↗
-      </a>
+      <div class="card-header">
+        <h2>${escapeHtml(item.nome)}</h2>
+        <span class="status-badge ${st.classe}">${st.simbolo} ${st.statusTexto}</span>
+      </div>
+      <p class="card-validity">Validade: <strong>${escapeHtml(
+        item.validade_licenca
+      )}</strong></p>
+      <p class="card-description">${escapeHtml(item.descricao)}</p>
+      ${tagsHtml}
+      <div class="card-footer">
+        <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="product-link">
+          Acessar Produto ↗
+        </a>
+      </div>
     `;
 
     frag.appendChild(article);
@@ -193,27 +216,79 @@ function renderizarCards(lista) {
   cardContainer.appendChild(frag);
 }
 
+function aplicarFiltrosEBuca() {
+  let temp = [...dadosCache];
+
+  // 1. Filtrar pela Sidebar
+  if (filtroSidebar === "licenses-soon") {
+    temp = temp.filter((d) => {
+      const diff = d.__valDate - Date.now();
+      const months = diff / (1000 * 60 * 60 * 24 * 30);
+      return months > 0 && months <= 6;
+    });
+  } else if (filtroSidebar === "licenses-expired") {
+    temp = temp.filter((d) => d.__valDate < Date.now());
+  }
+
+  // 2. Filtrar pelo termo de busca
+  const termo = campoPesquisa ? campoPesquisa.value.trim().toLowerCase() : "";
+  if (termo) {
+    temp = temp.filter((d) => d.__lower.includes(termo));
+  }
+
+  // 3. Aplicar ordenação
+  let ordenacaoParaUsar = ordenacaoAtiva;
+  if (filtroSidebar === "new-softwares" && !ordenacaoParaUsar) {
+    ordenacaoParaUsar = "recente";
+  }
+
+  if (ordenacaoParaUsar === "az") {
+    temp.sort((a, b) => a.nome.localeCompare(b.nome));
+  } else if (ordenacaoParaUsar === "za") {
+    temp.sort((a, b) => b.nome.localeCompare(a.nome));
+  } else if (ordenacaoParaUsar === "recente") {
+    temp.sort((a, b) => b.__valDate - a.__valDate);
+  } else if (ordenacaoParaUsar === "antiga") {
+    temp.sort((a, b) => a.__valDate - b.__valDate);
+  }
+
+  resultadosAtuais = temp;
+  renderizarCards(resultadosAtuais);
+}
+
+
+
 const sidebar = document.getElementById("app-sidebar");
 const sidebarToggle = document.getElementById("sidebar-toggle");
 const sidebarClose = document.getElementById("sidebar-close");
 const sidebarBackdrop = document.getElementById("sidebar-backdrop");
 
 function openSidebar() {
+  if (!sidebar) return;
   sidebar.classList.add("open");
-  sidebarBackdrop.style.opacity = 1;
-  sidebarBackdrop.style.pointerEvents = "auto";
-  sidebarToggle.setAttribute("aria-expanded", "true");
+  if (sidebarBackdrop) {
+    sidebarBackdrop.style.opacity = 1;
+    sidebarBackdrop.style.pointerEvents = "auto";
+  }
+  if (sidebarToggle) {
+    sidebarToggle.setAttribute("aria-expanded", "true");
+  }
 }
 
 function closeSidebar() {
+  if (!sidebar) return;
   sidebar.classList.remove("open");
-  sidebarBackdrop.style.opacity = 0;
-  sidebarBackdrop.style.pointerEvents = "none";
-  sidebarToggle.setAttribute("aria-expanded", "false");
+  if (sidebarBackdrop) {
+    sidebarBackdrop.style.opacity = 0;
+    sidebarBackdrop.style.pointerEvents = "none";
+  }
+  if (sidebarToggle) {
+    sidebarToggle.setAttribute("aria-expanded", "false");
+  }
 }
 
 sidebarToggle?.addEventListener("click", () => {
-  sidebar.classList.contains("open") ? closeSidebar() : openSidebar();
+  sidebar && sidebar.classList.contains("open") ? closeSidebar() : openSidebar();
 });
 
 sidebarClose?.addEventListener("click", closeSidebar);
@@ -227,30 +302,7 @@ sidebar?.addEventListener("click", (e) => {
   const a = e.target.closest("a[data-nav]");
   if (!a) return;
 
-  const nav = a.dataset.nav;
-
-  let listaFiltrada = [...dadosCache];
-
-  if (nav === "all-softwares") {
-  }
-
-  if (nav === "licenses-soon") {
-    listaFiltrada = dadosCache.filter((d) => {
-      const diff = d.__valDate - Date.now();
-      const months = diff / (1000 * 60 * 60 * 24 * 30);
-      return months > 0 && months <= 6;
-    });
-  }
-
-  if (nav === "licenses-expired") {
-    listaFiltrada = dadosCache.filter((d) => d.__valDate < Date.now());
-  }
-
-  if (nav === "new-softwares") {
-    listaFiltrada = [...dadosCache].sort((a, b) => b.__valDate - a.__valDate);
-  }
-
-  resultadosAtuais = listaFiltrada;
-  renderizarCards(resultadosAtuais);
+  filtroSidebar = a.dataset.nav;
+  aplicarFiltrosEBuca();
   closeSidebar();
 });
