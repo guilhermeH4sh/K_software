@@ -206,17 +206,16 @@ function obterStatus(valDate) {
   const meses = diff / (1000 * 60 * 60 * 24 * 30);
 
   if (valDate < hoje) {
-    return { classe: "validade-vermelha", simbolo: "❗", statusTexto: "Expirada" };
+    return { classe: "validade-vermelha", statusTexto: "Expirada" };
   }
   if (meses < 6) {
     const diasRestantes = Math.ceil(diff / (1000 * 60 * 60 * 24));
     return {
       classe: "validade-laranja",
-      simbolo: "⚠",
       statusTexto: diasRestantes > 1 ? `Vence em ${diasRestantes} dias` : "Vence amanhã",
     };
   }
-  return { classe: "validade-verde", simbolo: "✔", statusTexto: "Ativa" };
+  return { classe: "validade-verde", statusTexto: "Ativa" };
 }
 
 function escapeHtml(str = "") {
@@ -262,7 +261,7 @@ function renderizarCards(lista) {
     article.innerHTML = `
       <div class="card-header">
         <h2>${escapeHtml(item.nome)}</h2>
-        <span class="status-badge ${st.classe}">${st.simbolo} ${st.statusTexto}</span>
+        <span class="status-badge ${st.classe}">${st.statusTexto}</span>
       </div>
       <p class="card-validity">Validade: <strong>${escapeHtml(
         item.validade_licenca
