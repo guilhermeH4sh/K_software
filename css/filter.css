@@ -7,16 +7,16 @@
 
 .filtro-div {
   background: var(--card-bg);
-  color: var(--secondary-color);
+  color: var(--tertiary-color);
   border: 1px solid var(--card-border);
-  padding: 10px 20px;
-  border-radius: 12px;
+  padding: 8px 18px;
+  border-radius: 9999px;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-family: inherit;
   font-weight: 500;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 12px var(--shadow-color);
+  box-shadow: 0 2px 8px var(--shadow-color);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -24,8 +24,9 @@
 
 .filtro-div:hover {
   border-color: var(--primary-color);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px var(--shadow-color);
+  color: var(--secondary-color);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow-color);
 }
 
 .filtro-div:active {
@@ -41,28 +42,31 @@
 }
 
 .tag-pill {
-  background: var(--tag-bg);
-  color: var(--secondary-color);
+  background: var(--card-bg);
+  color: var(--tertiary-color);
   border: 1px solid var(--card-border);
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.82rem;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px var(--shadow-color);
 }
 
 .tag-pill:hover {
-  background: var(--tag-hover);
+  color: var(--secondary-color);
+  border-color: var(--primary-color);
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow-color);
 }
 
 .tag-pill.ativa {
   background: var(--primary-color);
-  color: #ffffff;
+  color: #ffffff !important;
   border-color: var(--primary-color);
-  box-shadow: 0 4px 12px rgba(55, 104, 250, 0.25);
+  box-shadow: 0 4px 14px rgba(55, 104, 250, 0.3);
 }
 
 @media (max-width: 768px) {
