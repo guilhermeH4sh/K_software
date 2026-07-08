@@ -9,8 +9,71 @@ let resultadosAtuais = [];
 let filtroSidebar = "all-softwares";
 let ordenacaoAtiva = null;
 
-const sidebarThemeToggle = document.getElementById("sidebar-theme-toggle");
+let sidebarThemeToggle = document.getElementById("sidebar-theme-toggle");
 const themeToggle = document.getElementById("theme-toggle");
+
+// Inicialização do GSAP e ScrollTrigger
+if (typeof gsap !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+
+  const iniciarAnimacoesHeaderEFiltros = () => {
+    try {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      tl.fromTo("header", 
+        { y: -80, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8 }
+      )
+      .fromTo(".logo-area",
+        { x: -30, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.5 },
+        "-=0.45"
+      )
+      .fromTo(".search-container",
+        { scaleX: 0.7, opacity: 0 },
+        { scaleX: 1, opacity: 1, duration: 0.6 },
+        "-=0.4"
+      )
+      .fromTo("#theme-toggle",
+        { rotation: 180, opacity: 0 },
+        { rotation: 0, opacity: 1, duration: 0.45 },
+        "-=0.35"
+      )
+      .fromTo(".main-info-bar",
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6 },
+        "-=0.25"
+      )
+      .fromTo(".tag-pill",
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.05, duration: 0.4 },
+        "-=0.4"
+      )
+      .fromTo(".main-info-bar .filtro-dropdown",
+        { x: 15, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.4 },
+        "-=0.3"
+      );
+    } catch (err) {
+      console.warn("Erro ao executar animações GSAP, ativando fallback:", err);
+      // Fallback síncrono para garantir exibição dos elementos em caso de falha
+      gsap.set(["header", ".logo-area", ".search-container", "#theme-toggle", ".main-info-bar", ".tag-pill", ".main-info-bar .filtro-dropdown"], {
+        opacity: 1,
+        y: 0,
+        x: 0,
+        scale: 1,
+        scaleX: 1,
+        rotation: 0
+      });
+    }
+  };
+
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", iniciarAnimacoesHeaderEFiltros);
+  } else {
+    iniciarAnimacoesHeaderEFiltros();
+  }
+}
 
 function setTheme(theme) {
   if (theme === "light") {
@@ -96,29 +159,27 @@ window.onclick = function (event) {
 
 btnOpcoesFiltro?.addEventListener("click", toggleDropdown);
 
-document.querySelectorAll(".filtro-div, .filtro-option").forEach((el) => {
+function atualizarPilulaAtiva(filtro) {
+  document.querySelectorAll(".tag-pill").forEach((pill) => {
+    if (pill.dataset.filter === filtro) {
+      pill.classList.add("ativa");
+    } else {
+      pill.classList.remove("ativa");
+    }
+  });
+}
+
+// Filtros de Ordenação (Dropdown)
+document.querySelectorAll(".filtro-option").forEach((el) => {
   el.addEventListener("click", (event) => {
     const filtro = el.dataset.filter;
+    if (!filtro) return;
 
-    if (!filtro) {
-      return;
-    }
+    event.preventDefault();
+    if (dropdownOpcoes) dropdownOpcoes.classList.remove("show");
+    if (btnOpcoesFiltro) btnOpcoesFiltro.setAttribute("aria-expanded", "false");
 
-    if (el.classList.contains("filtro-option")) {
-      event.preventDefault();
-      if (dropdownOpcoes) {
-        dropdownOpcoes.classList.remove("show");
-      }
-      if (btnOpcoesFiltro) {
-        btnOpcoesFiltro.setAttribute("aria-expanded", "false");
-      }
-    }
-
-    if (filtro === "limpar") {
-      campoPesquisa.value = "";
-      filtroSidebar = "all-softwares";
-      ordenacaoAtiva = null;
-    } else if (["az", "za", "recente", "antiga"].includes(filtro)) {
+    if (["az", "za", "recente", "antiga"].includes(filtro)) {
       ordenacaoAtiva = filtro;
     }
 
@@ -126,11 +187,16 @@ document.querySelectorAll(".filtro-div, .filtro-option").forEach((el) => {
   });
 });
 
-campoPesquisa?.addEventListener("input", () => {
-  aplicarFiltrosEBuca();
+// Pílulas de filtro (Tag Pills)
+document.querySelectorAll(".tag-pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    filtroSidebar = pill.dataset.filter;
+    atualizarPilulaAtiva(filtroSidebar);
+    aplicarFiltrosEBuca();
+  });
 });
 
-botaoBusca?.addEventListener("click", () => {
+campoPesquisa?.addEventListener("input", () => {
   aplicarFiltrosEBuca();
 });
 
@@ -214,6 +280,49 @@ function renderizarCards(lista) {
   }
 
   cardContainer.appendChild(frag);
+
+  // GSAP: Animação dos cards com ScrollTrigger.batch (Stagger ao rolar)
+  if (typeof gsap !== "undefined") {
+    // Define o estado inicial dos cards para animar
+    gsap.set(".card", { opacity: 0, y: 30, scale: 0.96 });
+
+    if (typeof ScrollTrigger !== "undefined") {
+      // Limpa os triggers anteriores relacionados a .card para evitar conflitos
+      const oldTriggers = ScrollTrigger.getAll().filter(
+        (t) => t.vars.trigger === ".card" || (t.trigger && t.trigger.classList && t.trigger.classList.contains("card"))
+      );
+      oldTriggers.forEach((t) => t.kill());
+
+      // Executa a animação em lotes conforme o scroll
+      ScrollTrigger.batch(".card", {
+        start: "top 92%",
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            stagger: 0.06,
+            duration: 0.5,
+            ease: "power2.out",
+            overwrite: "auto",
+          }),
+        once: true,
+      });
+
+      // Recalcula posições do ScrollTrigger
+      ScrollTrigger.refresh();
+    } else {
+      // Fallback simples sem o plugin ScrollTrigger
+      gsap.to(".card", {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        stagger: 0.05,
+        duration: 0.5,
+        ease: "power2.out",
+      });
+    }
+  }
 }
 
 function aplicarFiltrosEBuca() {
@@ -263,27 +372,90 @@ const sidebarToggle = document.getElementById("sidebar-toggle");
 const sidebarClose = document.getElementById("sidebar-close");
 const sidebarBackdrop = document.getElementById("sidebar-backdrop");
 
+let sidebarTimeline = null;
+
 function openSidebar() {
   if (!sidebar) return;
   sidebar.classList.add("open");
-  if (sidebarBackdrop) {
-    sidebarBackdrop.style.opacity = 1;
-    sidebarBackdrop.style.pointerEvents = "auto";
-  }
+  
   if (sidebarToggle) {
     sidebarToggle.setAttribute("aria-expanded", "true");
+  }
+
+  if (typeof gsap !== "undefined") {
+    if (sidebarTimeline) sidebarTimeline.kill();
+
+    sidebarTimeline = gsap.timeline();
+
+    // Define estados de animação iniciais no GSAP
+    gsap.set(sidebarBackdrop, { pointerEvents: "auto" });
+    gsap.set(".sidebar-list li", { opacity: 0, x: -20 });
+
+    sidebarTimeline
+      .to(sidebarBackdrop, {
+        opacity: 1,
+        duration: 0.35,
+        ease: "power2.out"
+      })
+      .to(sidebar, {
+        x: "0%",
+        duration: 0.45,
+        ease: "power3.out"
+      }, "-=0.25")
+      .to(".sidebar-list li", {
+        opacity: 1,
+        x: 0,
+        stagger: 0.04,
+        duration: 0.3,
+        ease: "power2.out"
+      }, "-=0.25");
+  } else {
+    if (sidebarBackdrop) {
+      sidebarBackdrop.style.opacity = 1;
+      sidebarBackdrop.style.pointerEvents = "auto";
+    }
   }
 }
 
 function closeSidebar() {
   if (!sidebar) return;
   sidebar.classList.remove("open");
-  if (sidebarBackdrop) {
-    sidebarBackdrop.style.opacity = 0;
-    sidebarBackdrop.style.pointerEvents = "none";
-  }
+
   if (sidebarToggle) {
     sidebarToggle.setAttribute("aria-expanded", "false");
+  }
+
+  if (typeof gsap !== "undefined") {
+    if (sidebarTimeline) sidebarTimeline.kill();
+
+    sidebarTimeline = gsap.timeline({
+      onComplete: () => {
+        gsap.set(sidebarBackdrop, { pointerEvents: "none" });
+      }
+    });
+
+    sidebarTimeline
+      .to(".sidebar-list li", {
+        opacity: 0,
+        x: -15,
+        duration: 0.2,
+        ease: "power2.in"
+      })
+      .to(sidebar, {
+        x: "-110%",
+        duration: 0.35,
+        ease: "power3.in"
+      }, "-=0.1")
+      .to(sidebarBackdrop, {
+        opacity: 0,
+        duration: 0.3,
+        ease: "power2.in"
+      }, "-=0.25");
+  } else {
+    if (sidebarBackdrop) {
+      sidebarBackdrop.style.opacity = 0;
+      sidebarBackdrop.style.pointerEvents = "none";
+    }
   }
 }
 
@@ -303,6 +475,7 @@ sidebar?.addEventListener("click", (e) => {
   if (!a) return;
 
   filtroSidebar = a.dataset.nav;
+  atualizarPilulaAtiva(filtroSidebar);
   aplicarFiltrosEBuca();
   closeSidebar();
 });
