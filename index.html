@@ -41,32 +41,14 @@
 
       <div class="search-and-theme">
         <div class="search-container">
-          <input type="text" id="campoPesquisa" placeholder="Digite aqui..." />
-          <button id="botao-busca">Buscar</button>
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="campoPesquisa" placeholder="Buscar softwares..." />
         </div>
         <button id="theme-toggle" class="theme-toggle-btn" aria-label="Alternar tema">
           🌗
         </button>
-      </div>
-
-      <div class="filtros">
-        <div class="filtro-div" data-filter="limpar">Limpar buscas</div>
-
-        <div class="filtro-dropdown">
-          <button id="btn-opcoes-filtro" class="filtro-div">
-            Opções de Filtro ▼
-          </button>
-          <div class="dropdown-content" id="dropdown-filtro-opcoes">
-            <a href="#" class="filtro-option" data-filter="az">A–Z</a>
-            <a href="#" class="filtro-option" data-filter="za">Z–A</a>
-            <a href="#" class="filtro-option" data-filter="recente"
-              >Mais recentes</a
-            >
-            <a href="#" class="filtro-option" data-filter="antiga"
-              >Mais antigas</a
-            >
-          </div>
-        </div>
       </div>
     </header>
 
@@ -128,6 +110,27 @@
     <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
 
     <main>
+      <div class="main-info-bar">
+        <div class="tag-cloud">
+          <button class="tag-pill ativa" data-filter="all-softwares">📦 Todos</button>
+          <button class="tag-pill" data-filter="new-softwares">🆕 Novos</button>
+          <button class="tag-pill" data-filter="licenses-soon">⏳ A Vencer</button>
+          <button class="tag-pill" data-filter="licenses-expired">⚠ Vencidas</button>
+        </div>
+
+        <div class="filtro-dropdown">
+          <button id="btn-opcoes-filtro" class="filtro-div">
+            Ordenar por ▼
+          </button>
+          <div class="dropdown-content" id="dropdown-filtro-opcoes">
+            <a href="#" class="filtro-option" data-filter="az">A–Z</a>
+            <a href="#" class="filtro-option" data-filter="za">Z–A</a>
+            <a href="#" class="filtro-option" data-filter="recente">Mais recentes</a>
+            <a href="#" class="filtro-option" data-filter="antiga">Mais antigas</a>
+          </div>
+        </div>
+      </div>
+
       <section class="card-container"></section>
     </main>
 
@@ -145,6 +148,8 @@
       >
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>
