@@ -79,6 +79,7 @@
 .filtro-dropdown {
   position: relative;
   display: inline-block;
+  z-index: 90;
 }
 
 .dropdown-content {
@@ -93,15 +94,14 @@
   padding: 6px 0;
   top: 100%;
   margin-top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 0;
   overflow: hidden;
   animation: dropdownFade 0.2s ease-out;
 }
 
 @keyframes dropdownFade {
-  from { opacity: 0; transform: translate(-50%, -5px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .filtro-option {
@@ -143,7 +143,8 @@
   .dropdown-content {
     min-width: 100%;
     left: 0;
-    transform: translateX(0);
+    right: auto;
+    transform: none;
   }
 
   @keyframes dropdownFade {

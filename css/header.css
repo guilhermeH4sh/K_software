@@ -122,6 +122,18 @@ header h1 {
   transform: scale(0.96);
 }
 
+.theme-toggle-btn svg {
+  width: 20px;
+  height: 20px;
+  color: var(--secondary-color);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-toggle-btn:hover svg {
+  transform: rotate(180deg);
+}
+
+
 @media (max-width: 1024px) {
   header {
     flex-wrap: wrap;

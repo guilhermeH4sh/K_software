@@ -49,6 +49,8 @@ body {
   padding: 2rem 2rem 0;
   max-width: 1400px;
   margin: 0 auto;
+  position: relative;
+  z-index: 10;
 }
 
 .card-container {

@@ -18,31 +18,50 @@ if (typeof gsap !== "undefined") {
 
   const iniciarAnimacoesHeaderEFiltros = () => {
     try {
+      const logoImg = document.querySelector(".logo-img");
+      let diffX = 0;
+      let diffY = 0;
+      
+      if (logoImg) {
+        const rect = logoImg.getBoundingClientRect();
+        const logoCenterX = rect.left + rect.width / 2;
+        const logoCenterY = rect.top + rect.height / 2;
+        const viewportCenterX = window.innerWidth / 2;
+        const viewportCenterY = window.innerHeight / 2;
+        diffX = viewportCenterX - logoCenterX;
+        diffY = viewportCenterY - logoCenterY;
+      }
+
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      tl.fromTo("header", 
-        { y: -80, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 }
+      tl.fromTo(".logo-img",
+        { x: diffX, y: diffY, scale: 2.2, transition: "none" },
+        { x: 0, y: 0, scale: 1, duration: 1.3, ease: "power4.inOut", clearProps: "transform,transition" }
       )
-      .fromTo(".logo-area",
-        { x: -30, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.5 },
-        "-=0.45"
+      .fromTo("header",
+        { backgroundColor: "rgba(0,0,0,0)", borderBottomColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)", webkitBackdropFilter: "blur(0px)", transition: "none" },
+        { backgroundColor: "", borderBottomColor: "", backdropFilter: "", webkitBackdropFilter: "", duration: 0.8, clearProps: "transition" },
+        "-=0.7"
+      )
+      .fromTo("#sidebar-toggle",
+        { opacity: 0, x: -20 },
+        { opacity: 1, x: 0, duration: 0.5 },
+        "-=0.7"
       )
       .fromTo(".search-container",
         { scaleX: 0.7, opacity: 0 },
         { scaleX: 1, opacity: 1, duration: 0.6 },
-        "-=0.4"
+        "-=0.6"
       )
       .fromTo("#theme-toggle",
         { rotation: 180, opacity: 0 },
         { rotation: 0, opacity: 1, duration: 0.45 },
-        "-=0.35"
+        "-=0.5"
       )
       .fromTo(".main-info-bar",
         { y: 20, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.6 },
-        "-=0.25"
+        "-=0.4"
       )
       .fromTo(".tag-pill",
         { y: 10, opacity: 0 },
@@ -53,11 +72,16 @@ if (typeof gsap !== "undefined") {
         { x: 15, opacity: 0 },
         { x: 0, opacity: 1, duration: 0.4 },
         "-=0.3"
+      )
+      .fromTo(".footer",
+        { opacity: 0, y: 15 },
+        { opacity: 1, y: 0, duration: 0.6 },
+        "-=0.4"
       );
     } catch (err) {
       console.warn("Erro ao executar animações GSAP, ativando fallback:", err);
       // Fallback síncrono para garantir exibição dos elementos em caso de falha
-      gsap.set(["header", ".logo-area", ".search-container", "#theme-toggle", ".main-info-bar", ".tag-pill", ".main-info-bar .filtro-dropdown"], {
+      gsap.set(["header", ".logo-area", ".logo-img", ".search-container", "#theme-toggle", ".main-info-bar", ".tag-pill", ".main-info-bar .filtro-dropdown", ".footer"], {
         opacity: 1,
         y: 0,
         x: 0,
